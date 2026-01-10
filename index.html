@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ideations Agentic IDE</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-accent": "#E60023",
+              "electric-blue": "#00F0FF",
+              "background-light": "#f0f0f0",
+              "background-panel-light": "#ffffff",
+              "background-nav-light": "#e0e0e0",
+              "border-light": "#d0d0d0",
+              "text-dark": "#1a1a1a",
+              "text-muted-light": "#777777",
+              "info-blue": "#007AFF",
+              "warning-yellow": "#FFCC00",
+              "success-green": "#34C759",
+              "agent-bg": "#F5F5F7",
+              "user-bg": "#EFEFF0",
+              "code-bg": "#F9FAFB",
+              "code-border": "#E5E7EB",
+              "terminal-bg": "#1e1e1e",
+              "terminal-text": "#d4d4d4",
+              // New purpose-built colors
+              "status-amber": "#F5A623",
+              "status-green": "#6B8E23",
+              "status-blue": "#4A90E2",
+              "status-coral": "#E57373",
+              "collab-sarah": "#FF7F50", // Coral
+              "collab-john": "#9370DB", // Violet
+              "collab-agent": "#40E0D0", // Teal/Soft Blue
+              // Specific colors for command center
+              "cmd-blue": "#5B8FA8",
+              "cmd-green": "#6B9E78",
+              "cmd-amber": "#C9A052",
+              "cmd-red": "#C9524A",
+            },
+            fontFamily: {
+              "sans": ["Inter", "sans-serif"],
+              "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
+            },
+            boxShadow: {
+              'subtle': '0 1px 2px rgba(0, 0, 0, 0.04)',
+              'panel-shadow': '0 4px 12px rgba(0, 0, 0, 0.05)',
+              'glow-purple': '0 0 12px rgba(147, 51, 234, 0.4)',
+              'glow-orange': '0 0 8px rgba(249, 115, 22, 0.5)',
+              'glow-red': '0 0 8px rgba(230, 0, 35, 0.3)',
+              'glow-electric': '0 0 8px rgba(0, 240, 255, 0.3)',
+            },
+            letterSpacing: {
+              'tight-body': '-0.015em',
+              'wide-caps': '0.05em',
+            }
+          },
+        },
+      }
+    </script>
+
+    <style type="text/tailwindcss">
+      html {
+        @apply bg-background-light text-text-dark font-sans;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d1d5db;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #9ca3af;
+      }
+      .cursor-blink {
+        animation: blink 1s step-end infinite;
+      }
+      @keyframes blink {
+        50% { opacity: 0; }
+      }
+      .primary-glow {
+        box-shadow: 0 0 10px rgba(230, 0, 35, 0.4);
+      }
+      .bg-primary-accent-hover:hover { background-color: #CC0020; }
+      .animate-spin-slow {
+        animation: spin 3s linear infinite;
+      }
+      .typing-dot {
+        animation: typing 1.4s infinite ease-in-out both;
+      }
+      .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+      .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+      @keyframes typing {
+        0%, 80%, 100% { transform: scale(0); }
+        40% { transform: scale(1); }
+      }
+      .terminal-line {
+        @apply font-mono text-xs leading-5 flex gap-2;
+      }
+      .prefix {
+        @apply select-none opacity-50 font-bold shrink-0 w-6 text-right;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      details > summary {
+        list-style: none;
+      }
+      details > summary::-webkit-details-marker {
+        display: none;
+      }
+      .tree-line-indent {
+        padding-left: 1.25rem;
+      }
+      .icon-light {
+        opacity: 0.5;
+        stroke-width: 1.5px;
+      }
+      .hover-bg-subtle:hover {
+        background-color: rgba(0,0,0,0.03);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-background-light text-text-dark font-sans antialiased h-screen w-screen overflow-hidden flex flex-col tracking-tight-body">
+    <div id="root" class="h-full w-full"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
